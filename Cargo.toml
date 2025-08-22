@@ -1,0 +1,46 @@
+[package]
+name = "fmus-guidance"
+version = "1.0.0"
+edition = "2021"
+authors = ["Yusef Ulum"]
+description = "A Rust library for modeling, simulating, and prototyping guidance systems"
+license = "MIT"
+repository = "https://github.com/mexyusef/fmus-guidance"
+keywords = ["guidance", "simulation", "missile", "military", "navigation"]
+categories = ["simulation", "science", "aerospace"]
+readme = "README.md"
+
+[dependencies]
+# Core dependencies
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+thiserror = "1.0"
+uuid = { version = "1.0", features = ["v4", "serde"] }
+
+# Optional dependencies
+nalgebra = { version = "0.32", optional = true }
+rand = { version = "0.8", optional = true }
+plotters = { version = "0.3", optional = true }
+rayon = { version = "1.7", optional = true }
+log = "0.4"
+
+[dev-dependencies]
+criterion = "0.5"
+proptest = "1.2"
+env_logger = "0.10"
+
+[features]
+default = ["simulation", "std"]
+simulation = ["dep:nalgebra", "dep:rand"]
+visualization = ["dep:plotters", "simulation"]
+parallel = ["dep:rayon", "simulation"]
+std = []
+
+# Benchmarks will be added later
+# [[bench]]
+# name = "simulation_performance"
+# harness = false
+
+# [[bench]]
+# name = "guidance_computation"
+# harness = false
